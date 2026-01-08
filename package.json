@@ -1,0 +1,60 @@
+{
+  "name": "ios-audio-routing",
+  "version": "1.0.0",
+  "description": "Fix web audio routing on iOS. Makes web apps get the same audio behavior as native apps (AirPods, Bluetooth speakers, Control Center).",
+  "author": "Vince Coppola <vincecoppola@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vinsidious/ios-audio-routing.git"
+  },
+  "homepage": "https://github.com/vinsidious/ios-audio-routing#readme",
+  "bugs": {
+    "url": "https://github.com/vinsidious/ios-audio-routing/issues"
+  },
+  "keywords": [
+    "ios",
+    "safari",
+    "audio",
+    "web-audio",
+    "airpods",
+    "bluetooth",
+    "audio-routing",
+    "media-session",
+    "avaudiosession",
+    "pwa"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
